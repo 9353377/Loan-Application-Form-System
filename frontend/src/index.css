@@ -1,14 +1,426 @@
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color: #172033;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
 * {
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
-  margin: 0;
+html {
   min-height: 100%;
 }
 
 body {
-  font-family: Arial, sans-serif;
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(
+      135deg,
+      #eef4ff 0%,
+      #f8fafc 45%,
+      #eef6f4 100%
+    );
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================================
+   MAIN APPLICATION CONTAINER
+   ========================================================= */
+
+main {
+  width: min(100% - 32px, 1050px);
+  margin: 40px auto;
+  padding: 36px;
+  background: #ffffff;
+  border: 1px solid #e4e9f2;
+  border-radius: 20px;
+  box-shadow:
+    0 20px 50px rgba(24, 39, 75, 0.08),
+    0 4px 12px rgba(24, 39, 75, 0.04);
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+main > h1 {
+  margin: 0 0 28px;
+  color: #14213d;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+/* =========================================================
+   STEP INDICATOR
+   ========================================================= */
+
+main > nav,
+main > ol,
+main > ul {
+  margin-bottom: 32px;
+}
+
+nav ol,
+nav ul,
+main > ol,
+main > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav li,
+main > ol li,
+main > ul li {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #f1f4f9;
+  color: #697386;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   FORM AREA
+   ========================================================= */
+
+section {
+  margin-top: 8px;
+}
+
+section h2,
+form > h2 {
+  margin: 0 0 24px;
+  color: #14213d;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+form {
+  width: 100%;
+}
+
+form > div:first-of-type {
+  margin-bottom: 20px;
+}
+
+/* =========================================================
+   FIELDSETS
+   ========================================================= */
+
+fieldset {
+  margin: 20px 0;
+  padding: 24px;
+  border: 1px solid #dfe5ef;
+  border-radius: 14px;
+  background: #fbfcfe;
+}
+
+legend {
+  padding: 0 10px;
+  color: #1d4ed8;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+fieldset > div {
+  margin: 14px 0;
+}
+
+/* =========================================================
+   LABELS
+   ========================================================= */
+
+label {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: #293449;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* =========================================================
+   INPUTS / SELECTS
+   ========================================================= */
+
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 520px;
+  min-height: 44px;
+  padding: 10px 13px;
+
+  color: #172033;
+  background: #ffffff;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+
+  outline: none;
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+select {
+  appearance: auto;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: #94a3b8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* =========================================================
+   ERROR MESSAGES
+   ========================================================= */
+
+[role="alert"] {
+  margin: 7px 0 0;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input:has(+ [role="alert"]),
+select:has(+ [role="alert"]) {
+  border-color: #dc2626;
+}
+
+/* =========================================================
+   NAVIGATION BUTTONS
+   ========================================================= */
+
+form > div:last-child,
+section + div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e7ebf2;
+}
+
+button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 9px;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  box-shadow:
+    0 5px 12px rgba(37, 99, 235, 0.2);
+
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow:
+    0 7px 16px rgba(37, 99, 235, 0.25);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+/* Back button */
+
+button[type="button"] {
+  background: #eef2f7;
+  color: #334155;
+  box-shadow: none;
+}
+
+button[type="button"]:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+/* Submit / Continue */
+
+button[type="submit"] {
+  min-width: 150px;
+}
+
+/* =========================================================
+   REVIEW / GENERIC STEP CONTENT
+   ========================================================= */
+
+section > p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+section > p:last-child {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 650;
+}
+
+/* =========================================================
+   SUCCESS / SUBMISSION SCREEN
+   ========================================================= */
+
+main h2 {
+  color: #14213d;
+}
+
+main h2 + p {
+  color: #475569;
+}
+
+main h2 + p + p {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  font-weight: 700;
+}
+
+main h2 + p + p + p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+  main {
+    width: min(100% - 20px, 1050px);
+    margin: 12px auto;
+    padding: 22px 18px;
+    border-radius: 15px;
+  }
+
+  main > h1 {
+    font-size: 28px;
+    margin-bottom: 22px;
+  }
+
+  section h2,
+  form > h2 {
+    font-size: 23px;
+  }
+
+  fieldset {
+    padding: 18px 15px;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: none;
+  }
+
+  form > div:last-child,
+  section + div {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  form > div:last-child button,
+  section + div button {
+    width: 100%;
+  }
+
+  nav ol,
+  nav ul,
+  main > ol,
+  main > ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  nav li,
+  main > ol li,
+  main > ul li {
+    text-align: center;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+  main {
+    padding: 18px 13px;
+  }
+
+  nav ol,
+  nav ul,
+  main > ol,
+  main > ul {
+    grid-template-columns: 1fr;
+  }
+
+  fieldset {
+    padding: 15px 12px;
+  }
 }
